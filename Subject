@@ -1,0 +1,37 @@
+
+# Tache 1
+
+Créer un Dockerfile pour porter le backend de l'application DrawSite.
+
+# Tache 2
+
+Créer un Dockerfile pour porter le frontend de l'application DrawSite.
+Ce dernier devra être basé sur l'image nginx:alpine et copier les fichiers du build du frontend dans le répertoire /usr/share/nginx/html.
+
+# Tache 3
+
+Créer un fichier docker-compose.yml pour orchestrer les trois conteneurs (backend, frontend et base de données)
+
+# Tache 4
+
+Créer un deuxième fichier Dockerfile pour le frontend supportant le TLS. Ce dernier devra être basé sur l'image nginx:alpine et copier les fichiers du build du frontend dans le répertoire /usr/share/nginx/html. Il faudra également ajouter un certificat SSL et configurer nginx pour utiliser ce certificat.
+
+# Tache 5
+
+Créer un fichier compose d'override utilisant le fichier docker-compose.yml pour orchestrer les trois conteneurs (backend, frontend et base de données) avec le frontend supportant le TLS.
+
+# Tache 6
+
+Mettre en place une CI pour build automatiquement les images via github actions. Le workflow devra build les images du backend et du frontend, puis les pousser sur DockerHub. Pour le backend le faire uniquement pour l'image non TLS.
+
+# Tache 7
+
+Porter l'application DrawSite sur Kubernetes. Créer les fichiers de déploiement et de service pour le backend, le frontend et la base de données. Le frontend devra être exposé via un Ingress supportant le TLS.
+
+# Tache 8 
+
+Porter le code kubernetes en Helm de manière à avoir un environemment de developpement et un environnement de production.
+
+# Tache 9
+
+Passer le code Helm sous argoCD. faire en sorte que le code soit automatiquement déployé sur le cluster Kubernetes à chaque push sur la branche main du repository.
