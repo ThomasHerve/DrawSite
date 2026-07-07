@@ -1,0 +1,6 @@
+**/_pycache__/
+**/.venv/
+**/.vscode/
+/tests
+**/test_images
+**/*.db

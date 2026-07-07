@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+pypng
+sqlalchemy
+psycopg2-binary

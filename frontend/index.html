@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DrawSite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>DrawSite</h1>
+      <p>Create, edit and browse drawings.</p>
+    </header>
+
+    <main>
+      <section id="menu-screen" class="screen active">
+        <div class="menu-card">
+          <h2>Choose an action</h2>
+          <div class="menu-actions">
+            <button id="browse-btn" class="primary-btn">Browse images</button>
+            <button id="draw-btn" class="secondary-btn">Draw</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="draw-screen" class="screen">
+        <div class="screen-toolbar">
+          <button id="back-menu-btn" class="ghost-btn">Back to menu</button>
+          <button id="gallery-from-draw-btn" class="ghost-btn">Browse images</button>
+        </div>
+
+        <div class="draw-layout">
+          <div class="draw-panel">
+            <div class="tool-bar">
+              <label>
+                Tool
+                <select id="tool-select">
+                  <option value="pen">Pen</option>
+                  <option value="eraser">Eraser</option>
+                </select>
+              </label>
+
+              <label>
+                Color
+                <input id="color-input" type="color" value="#111827" />
+              </label>
+
+              <label>
+                Brush size
+                <input id="brush-size" type="range" min="1" max="40" value="4" />
+              </label>
+
+              <button id="clear-canvas-btn" class="secondary-btn">Clear canvas</button>
+            </div>
+
+            <div class="canvas-controls">
+              <label>
+                Width
+                <input id="canvas-width" type="number" min="300" value="900" />
+              </label>
+              <label>
+                Height
+                <input id="canvas-height" type="number" min="200" value="600" />
+              </label>
+              <button id="resize-canvas-btn" class="secondary-btn">Resize</button>
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="drawing-canvas" width="900" height="600"></canvas>
+            </div>
+          </div>
+
+          <aside class="draw-sidebar">
+            <h3 id="draw-title">Create a new drawing</h3>
+            <label>
+              Name
+              <input id="image-name" type="text" placeholder="My drawing" />
+            </label>
+            <label>
+              Author
+              <input id="image-author" type="text" placeholder="Anonymous" />
+            </label>
+            <button id="submit-draw-btn" class="primary-btn">Save image</button>
+            <div id="draw-message" class="message-box" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="gallery-screen" class="screen">
+        <div class="screen-toolbar">
+          <button id="back-menu-from-gallery-btn" class="ghost-btn">Back to menu</button>
+          <button id="draw-from-gallery-btn" class="ghost-btn">Draw new</button>
+        </div>
+
+        <div class="gallery-header">
+          <h2>Browse images</h2>
+          <p>50 images per page.</p>
+        </div>
+
+        <div id="gallery-list" class="gallery-list"></div>
+
+        <div class="pagination">
+          <button id="prev-page-btn" class="ghost-btn">Previous</button>
+          <span id="page-indicator">Page 1</span>
+          <button id="next-page-btn" class="ghost-btn">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
